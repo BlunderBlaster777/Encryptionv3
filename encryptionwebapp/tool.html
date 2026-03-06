@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Web3 File Locker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="logo">ASTRODEV LABS</span>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-item">Home</a>
+        <a href="#" class="nav-item">Products</a>
+        <a href="#" class="nav-item">Contact</a>
+      </nav>
+
+      <div class="wallet-slot">
+        <button id="connectWalletBtn" class="wallet-btn" onclick="connectWallet()">Connect Wallet</button>
+        <span id="walletAddress" class="wallet-address" style="display:none;"></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- STARFIELD -->
+  <script>
+    const starCount = 60;
+    for (let i = 0; i < starCount; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.animationDelay = Math.random() * 2 + 's';
+      document.body.appendChild(star);
+    }
+  </script>
+
+  <!-- TOOL PAGE LAYOUT -->
+  <div class="tool-layout">
+
+    <!-- LEFT COLUMN -->
+    <div class="tool-left">
+
+      <!-- MAIN INFO PANEL -->
+      <div class="panel">
+        <h1>Web3 File Locker</h1>
+        <p class="note">Connect your wallet and start encrypting — every operation is anchored onchain.</p>
+
+        <ul class="features">
+          <li>Encrypted files decrypt only with the same wallet</li>
+          <li>Salt is recorded transparently on Sonic</li>
+          <li>100% client‑side; no data leaves your browser</li>
+        </ul>
+
+        <button id="recoverBtn" onclick="recoverFromChain()" style="margin-top:1rem; display:none;">
+          Recover from Chain
+        </button>
+      </div>
+
+      <!-- FILE OPERATIONS PANEL -->
+      <div class="panel">
+        <h2 class="recovery-title">File Operations</h2>
+
+        <fieldset>
+          <legend>Encryption</legend>
+          <label>File to encrypt
+            <input id="encryptInput" type="file" />
+          </label>
+          <button id="encryptBtn" onclick="encryptFile()">Encrypt (wallet signature required)</button>
+          <a id="downloadEncrypted" class="button-link" style="display:none"></a>
+        </fieldset>
+
+        <fieldset>
+          <legend>Decryption</legend>
+          <label>Encrypted file
+            <input id="decryptInput" type="file" />
+          </label>
+          <button id="decryptBtn" onclick="decryptFile()">Decrypt (signature required)</button>
+          <a id="downloadDecrypted" class="button-link" style="display:none"></a>
+        </fieldset>
+
+        <p class="note">
+          ⚠️ <strong>Security note:</strong> This tool requires you to sign a random message with your wallet when encrypting and again when decrypting.
+          A deterministic signature is used to derive the AES key (SHA‑256 of the signature). No private key is ever shared.
+          Files are JSON containers (version 1) and contain the IV, ciphertext and salt used in the signed message.
+          The salt is automatically published to the Sonic chain; the on‑chain record is public and tamper‑proof.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="tool-right">
+      <div class="recovery-panel">
+        <h2 class="recovery-title">Recovered Files</h2>
+        <p id="recoveryEmpty" class="note">No recovered files yet.</p>
+        <div id="recoveryList" class="recovery-list"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- JS -->
+  <script src="https://cdn.ethers.io/lib/ethers-5.6.umd.min.js"></script>
+  <script src="https://unpkg.com/@metamask/eth-sig-util@latest/dist/index.min.js"></script>
+  <script src="js/wallet.js"></script>
+  <script src="js/encrypt.js"></script>
+  <script src="js/decrypt.js"></script>
+
+</body>
+</html>

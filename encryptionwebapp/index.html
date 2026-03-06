@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Astrodev Labs — Crypto‑Bound Encryption</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="logo">ASTRODEV LABS</span>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-item active">Home</a>
+        <a href="#" class="nav-item">Products</a>
+        <a href="#" class="nav-item">Contact</a>
+      </nav>
+
+      <div class="wallet-slot">
+        <button id="connectWalletBtn" class="wallet-btn" onclick="connectWallet()">Connect Wallet</button>
+        <span id="walletAddress" class="wallet-address" style="display:none;"></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- STARFIELD -->
+  <script>
+    const starCount = 60;
+    for (let i = 0; i < starCount; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.animationDelay = Math.random() * 2 + 's';
+      document.body.appendChild(star);
+    }
+  </script>
+
+  <!-- HERO -->
+  <section class="landing-container">
+    <h1 class="landing-title">Crypto‑Bound Data Encryption</h1>
+    <p class="landing-subtitle">
+      Data that only your wallet can unlock.<br>
+      A next‑generation encryption protocol tied directly to your blockchain identity.
+    </p>
+
+    <div class="panel landing-panel">
+      <h2 class="section-title">Secure. Wallet‑Based. On‑Chain Anchored.</h2>
+
+      <p class="section-text">
+        Only the wallet that encrypted the data can decrypt it — using a simple message signature.
+        No passwords. No centralized servers. Pure cryptographic ownership.
+      </p>
+
+      <div class="feature-lines">
+        Wallet‑based decryption<br>
+        Instant signature verification<br>
+        Compatible with major Web3 wallets
+      </div>
+
+      <a href="tool.html" class="button-link launch-btn">Launch App</a>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section">
+  <h2 class="section-title">How It Works</h2>
+
+  <div class="three-cards">
+
+    <div class="panel mini-card">
+      <img src="assets/rocket.png" class="how-icon" alt="Encrypt Icon">
+      <h3 class="card-title">1. Encrypt</h3>
+      <p class="card-text">
+        Your wallet signs a random message.  
+        The signature is hashed into a deterministic AES‑256 key.
+      </p>
+    </div>
+
+    <div class="panel mini-card">
+      <img src="assets/atom.png" class="how-icon" alt="Anchor Icon">
+      <h3 class="card-title">2. Anchor</h3>
+      <p class="card-text">
+        The encrypted payload and salt are recorded on the Sonic chain,  
+        creating a tamper‑proof, timestamped record.
+      </p>
+    </div>
+
+    <div class="panel mini-card">
+      <img src="assets/laptop.png" class="how-icon" alt="Decrypt Icon">
+      <h3 class="card-title">3. Decrypt</h3>
+      <p class="card-text">
+        Only the same wallet can regenerate the key and unlock the file.  
+        No one else can decrypt your data.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- TECHNICAL OVERVIEW -->
+  <section class="section">
+    <h2 class="section-title">Under the Hood</h2>
+
+    <div class="panel wide-panel">
+      <p class="section-text">
+        The system uses deterministic signatures, AES‑256 encryption, and on‑chain anchoring  
+        to create a secure, wallet‑bound encryption protocol.
+      </p>
+
+      <div class="tech-lines">
+        Deterministic signature → AES‑256 key<br>
+        JSON container format (IV, ciphertext, salt)<br>
+        SaltRegistry contract for transparent salts<br>
+        Recorder contract for encrypted payloads<br>
+        Zero server involvement<br>
+        Browser‑native crypto APIs
+      </div>
+    </div>
+  </section>
+
+  <!-- PREVIEW -->
+  <section class="section">
+    <h2 class="section-title">App Preview</h2>
+
+    <div class="panel preview-panel">
+      <img src="preview.png" alt="App Preview" class="preview-img">
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="section final-cta">
+    <a href="tool.html" class="button-link launch-btn">Start Encrypting</a>
+  </section>
+
+  <!-- JS -->
+  <script src="https://cdn.ethers.io/lib/ethers-5.6.umd.min.js"></script>
+  <script src="https://unpkg.com/@metamask/eth-sig-util@latest/dist/index.min.js"></script>
+  <script src="js/wallet.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,440 @@
+/* --------------------------------------------------
+   SPACE UI — Unified Stylesheet (Landing + Tool)
+   -------------------------------------------------- */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Orbitron:wght@400;700&display=swap');
+
+/* THEME TOKENS -------------------------------------------------- */
+
+:root {
+  --bg1: #00010a;
+  --bg2: #020b24;
+  --bg3: #041a3b;
+
+  --nav-bg: rgba(5, 10, 25, 0.75);
+  --panel-bg: rgba(10, 18, 35, 0.55);
+  --panel-border: rgba(120,150,255,0.18);
+
+  --text: #d8e2ff;
+  --text-soft: #9bb0d8;
+
+  --accent: #4db8ff;
+  --accent-hover: #7fd0ff;
+
+  --input-bg: rgba(255,255,255,0.05);
+  --input-border: rgba(255,255,255,0.12);
+}
+
+/* GLOBAL -------------------------------------------------- */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at 50% 20%, var(--bg3), var(--bg2), var(--bg1));
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* STARFIELD -------------------------------------------------- */
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  opacity: 0.5;
+  border-radius: 50%;
+  animation: twinkle 3s infinite ease-in-out;
+  z-index: -1;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.9; }
+}
+
+/* HEADER -------------------------------------------------- */
+
+.site-header {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 92%;
+  max-width: 1200px;
+  background: var(--nav-bg);
+  backdrop-filter: blur(14px);
+  border-radius: 14px;
+  padding: 0.7rem 1.4rem;
+  z-index: 20;
+
+  /* Enhanced neon border */
+  border: 1px solid rgba(120,150,255,0.25);
+  box-shadow: 0 0 18px rgba(80,120,255,0.25);
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.5rem;
+  color: var(--accent);
+}
+
+/* NAVIGATION -------------------------------------------------- */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav-item {
+  position: relative;
+  color: var(--text-soft);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1rem;
+  letter-spacing: 0.4px;
+  transition: color 0.25s ease;
+}
+
+/* Neon underline animation */
+.nav-item::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(90deg, #4db8ff, #7f5bff);
+  border-radius: 2px;
+  transition: width 0.25s ease;
+}
+
+.nav-item:hover {
+  color: var(--accent-hover);
+}
+
+.nav-item:hover::after,
+.nav-item.active::after {
+  width: 100%;
+}
+
+/* WALLET SLOT -------------------------------------------------- */
+
+.wallet-slot {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+.wallet-btn {
+  padding: 0.55rem 1.1rem;
+  background: var(--accent);
+  color: #000;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s, transform 0.15s;
+}
+
+.wallet-btn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+.wallet-address {
+  padding: 0.45rem 0.9rem;
+  background: rgba(80, 200, 255, 0.15);
+  border: 1px solid var(--accent-hover);
+  border-radius: 8px;
+  font-weight: 600;
+  color: var(--accent-hover);
+  font-family: monospace;
+}
+
+.wallet-connected { display: none !important; }
+
+/* SHARED PANELS -------------------------------------------------- */
+
+.panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 18px;
+  padding: 2rem;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 0 28px rgba(0,0,0,0.45);
+}
+
+/* LANDING PAGE -------------------------------------------------- */
+
+.landing-container {
+  width: 92%;
+  max-width: 720px;
+  margin: 8rem auto 4rem auto;
+  text-align: center;
+}
+
+.landing-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2.6rem;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.landing-subtitle {
+  color: var(--text-soft);
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.section-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.8rem;
+  color: white;
+  margin-bottom: 1rem;
+}
+
+.section-text {
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+.feature-lines,
+.value-lines,
+.tech-lines {
+  margin-top: 1.5rem;
+  color: var(--accent-hover);
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.launch-btn {
+  margin-top: 1.5rem;
+  display: inline-block;
+}
+
+/* SECTIONS -------------------------------------------------- */
+
+.section {
+  width: 92%;
+  max-width: 1200px;
+  margin: 4rem auto;
+  text-align: center;
+}
+
+.three-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.mini-card {
+  padding: 1.5rem;
+}
+
+.card-title {
+  font-family: 'Orbitron', sans-serif;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.card-text {
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+.wide-panel {
+  margin-top: 2rem;
+}
+
+.preview-panel {
+  margin-top: 2rem;
+  padding: 1rem;
+}
+
+.preview-img {
+  width: 100%;
+  border-radius: 12px;
+  opacity: 0.9;
+}
+
+/* FINAL CTA -------------------------------------------------- */
+
+.final-cta {
+  margin-bottom: 6rem;
+}
+
+/* TOOL PAGE -------------------------------------------------- */
+
+.tool-layout {
+  width: 92%;
+  max-width: 1200px;
+  margin: 8rem auto 4rem auto;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 2rem;
+}
+
+.tool-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.tool-right {
+  display: flex;
+  flex-direction: column;
+}
+
+/* FIELDSETS -------------------------------------------------- */
+
+fieldset {
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  padding: 1.4rem 1.2rem;
+  background: rgba(255,255,255,0.02);
+}
+
+legend {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1rem;
+  color: var(--accent);
+}
+
+/* INPUTS -------------------------------------------------- */
+
+label {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+input[type=file] {
+  margin-top: 0.4rem;
+  padding: 0.4rem;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  color: var(--text);
+  width: 100%;
+}
+
+/* RECOVERY PANEL -------------------------------------------------- */
+
+.recovery-panel {
+  padding: 1.5rem;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+  backdrop-filter: blur(10px);
+}
+
+.recovery-title {
+  font-family: 'Orbitron', sans-serif;
+  color: var(--accent);
+  margin-top: 0;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.recovery-list {
+  margin-top: 1rem;
+  max-height: 260px;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+.recovery-item {
+  display: block;
+  margin-bottom: 0.6rem;
+  color: var(--accent-hover);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.recovery-item:hover { text-decoration: underline; }
+
+/* ICONS -------------------------------------------------- */
+
+.how-icon {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 1rem;
+  opacity: 0.9;
+  filter: drop-shadow(0 0 8px rgba(80,150,255,0.45));
+}
+
+/* BUTTONS — Neon Space Theme -------------------------------------------------- */
+
+.button-link,
+button {
+  display: inline-block;
+  padding: 0.65rem 1.4rem;
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  color: #000;
+  background: linear-gradient(135deg, #4db8ff, #7f5bff);
+  border: none;
+  transition: 
+    transform 0.2s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+  box-shadow: 0 0 12px rgba(80, 150, 255, 0.45);
+}
+
+.button-link:hover,
+button:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(135deg, #7fd0ff, #a07aff);
+  box-shadow: 0 0 18px rgba(120, 180, 255, 0.65);
+}
+
+.button-link:active,
+button:active {
+  transform: translateY(0);
+  box-shadow: 0 0 6px rgba(80, 150, 255, 0.35);
+}
+
+/* Secondary / subtle buttons */
+.button-secondary {
+  background: rgba(255,255,255,0.05);
+  color: var(--accent-hover);
+  border: 1px solid rgba(120,150,255,0.3);
+  box-shadow: none;
+}
+
+.button-secondary:hover {
+  background: rgba(255,255,255,0.1);
+  box-shadow: 0 0 12px rgba(120,150,255,0.4);
+}
+
+/* RESPONSIVE -------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .three-cards { grid-template-columns: 1fr; }
+  .tool-layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  button,
+  a.button-link {
+    width: 100%;
+    text-align: center;
+  }
+}
